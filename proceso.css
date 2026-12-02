@@ -1,0 +1,35 @@
+/* =====================================================
+   proceso.css — solo la página de proceso (proceso.html)
+   Botones, avisos, progress y stepper viven en base.css / layout.css.
+   ===================================================== */
+main.pagina { max-width: 980px; width: 100%; margin: 0 auto; box-sizing: border-box; }
+h2 { color: var(--verde-oscuro); }
+
+/* Progreso */
+.progreso-caja { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px; margin-bottom: 8px; }
+.progreso-caja small { display: block; color: #64748b; margin-top: 2px; }
+.progreso-caja progress { flex: 1 1 200px; max-width: 320px; height: 12px; }
+
+/* Documentos */
+.docs { list-style: none; margin: 0 0 30px; padding: 0; display: grid; gap: 12px; }
+.doc { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px; box-shadow: 0 2px 4px rgba(0, 0, 0, .02); }
+.doc-cab { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; color: #0f172a; cursor: pointer; }
+.doc-cab input { margin-top: 5px; accent-color: #0b3d3a; }
+.doc-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 10px; }
+.doc-estado { font-size: .88rem; font-weight: 600; }
+.doc-estado.ok { color: #166534; }
+.doc-estado.revisar { color: #92400e; }
+.doc-estado.leyendo { color: #475569; }
+.doc progress { width: 100%; margin-top: 10px; height: 8px; }
+.doc-foto { display: block; max-width: 100%; max-height: 220px; margin-top: 12px; border-radius: 8px; border: 1px solid #e2e8f0; object-fit: contain; }
+.doc details { margin-top: 10px; font-size: .85rem; color: #475569; }
+.doc pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; max-height: 180px; overflow: auto; }
+
+/* Pasos */
+.pasos { padding-left: 22px; color: #334155; line-height: 1.7; }
+.pasos li { margin-bottom: 8px; }
+.pasos li::marker { color: #0b3d3a; font-weight: 700; }
+
+@media (max-width: 700px) {
+  .progreso-caja progress { max-width: none; }
+}
