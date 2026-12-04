@@ -1,90 +1,121 @@
 // =====================================================
-// almacen-documentos.js
-// Dónde se guardan las fotos y el estado de cada documento.
+// almacen-documentos.js  ·  VERSIÓN SUPABASE
 //
-// VERSIÓN LOCAL: fotos en IndexedDB y estados en localStorage
-// (solo en este navegador). proceso.js solo usa estas 4 funciones,
-// así que para pasar a Supabase basta con reemplazar este archivo
-// manteniendo el mismo contrato:
+// Imágenes  -> Supabase Storage (bucket privado "documentos")
+// Estados   -> tabla public.documentos_usuario
+//
+// Mantiene el mismo contrato que la versión local, así que
+// proceso.js NO hay que tocarlo:
 //
 //   ctx  = { pais: "espana", visado: "<id del visado>" }
-//   idx  = posición del documento en la lista (0, 1, 2…)
-//   foto = Blob o URL (string) de la imagen
-//   estado = "ok" | "revisar" | null
-//
 //   cargar(ctx)                          -> { [idx]: { foto, estado, listo } }
 //   guardarFoto(ctx, idx, blob, estado, listo)
 //   guardarListo(ctx, idx, listo)
 //   quitarFoto(ctx, idx)
 //
-// Todas devuelven una Promise (lanza error si falla).
+// Requiere que antes se hayan cargado supabase-config.js (clienteSupabase)
+// y que el usuario tenga sesión iniciada (proteger.js).
 // =====================================================
- 
+
 var Almacen = (function () {
-  var MODO = "local";   // proceso.js lo usa solo para explicar dónde se guardan las fotos
-  var DB = "workpath-docs", TABLA = "fotos", db = null;
- 
-  function abrir() {
-    if (db) { return Promise.resolve(db); }
-    return new Promise(function (ok, ko) {
-      if (!window.indexedDB) { ko(new Error("IndexedDB no disponible")); return; }
-      var rq = indexedDB.open(DB, 1);
-      rq.onupgradeneeded = function () { rq.result.createObjectStore(TABLA); };
-      rq.onsuccess = function () { db = rq.result; ok(db); };
-      rq.onerror = function () { ko(rq.error); };
-    });
+  var MODO = "supabase";
+  var BUCKET = "documentos";
+  var TABLA = "documentos_usuario";
+  var SEGUNDOS_URL = 60 * 60;   // las fotos se muestran con un enlace temporal de 1 hora
+
+  async function usuarioId() {
+    var r = await clienteSupabase.auth.getSession();
+    var sesion = r.data && r.data.session;
+    if (!sesion) { throw new Error("Tu sesión ha caducado. Vuelve a iniciar sesión."); }
+    return sesion.user.id;
   }
- 
-  function operar(modo, fn) {
-    return abrir().then(function (d) {
-      return new Promise(function (ok, ko) {
-        var t = d.transaction(TABLA, modo);
-        var rq = fn(t.objectStore(TABLA));
-        t.oncomplete = function () { ok(rq ? rq.result : undefined); };
-        t.onerror = t.onabort = function () { ko(t.error); };
-      });
-    });
+
+  function ruta(uid, c, idx) {
+    // La primera carpeta DEBE ser el id del usuario (lo exigen las políticas de seguridad)
+    return uid + "/" + c.pais + "/" + c.visado + "/" + idx + ".jpg";
   }
- 
-  function claveEstados(c) { return "wp-docs-" + c.pais + "-" + c.visado; }
-  function claveFoto(c, idx) { return c.pais + "/" + c.visado + "/" + idx; }
-  function leer(c) { try { return JSON.parse(localStorage.getItem(claveEstados(c)) || "{}"); } catch (e) { return {}; } }
-  function escribir(c, o) { try { localStorage.setItem(claveEstados(c), JSON.stringify(o)); } catch (e) { /* sin almacenamiento */ } }
- 
+
+  function fallo(error, texto) {
+    if (error) {
+      console.error(texto, error);
+      throw new Error(texto + (error.message ? " (" + error.message + ")" : ""));
+    }
+  }
+
+  // Crea o actualiza SOLO las columnas que se le pasan
+  async function guardarFila(uid, c, idx, campos) {
+    var fila = Object.assign(
+      { user_id: uid, pais: c.pais, visado: c.visado, idx: Number(idx), updated_at: new Date().toISOString() },
+      campos
+    );
+    var r = await clienteSupabase
+      .from(TABLA)
+      .upsert(fila, { onConflict: "user_id,pais,visado,idx" });
+    fallo(r.error, "No se ha podido guardar el estado del documento");
+  }
+
   return {
     modo: MODO,
 
     cargar: async function (c) {
-      var est = leer(c), salida = {};
-      for (var idx in est) {
-        salida[idx] = { estado: est[idx].estado || null, listo: !!est[idx].listo, foto: null };
-        if (est[idx].tieneFoto) {
-          try { salida[idx].foto = (await operar("readonly", function (s) { return s.get(claveFoto(c, idx)); })) || null; } catch (e) { /* foto no disponible */ }
+      var uid = await usuarioId();
+      var r = await clienteSupabase
+        .from(TABLA)
+        .select("idx, estado, listo, ruta")
+        .eq("user_id", uid)
+        .eq("pais", c.pais)
+        .eq("visado", c.visado);
+      fallo(r.error, "No se han podido cargar tus documentos");
+
+      var filas = r.data || [];
+      var salida = {};
+      filas.forEach(function (f) {
+        salida[f.idx] = { estado: f.estado || null, listo: !!f.listo, foto: null, _ruta: f.ruta };
+      });
+
+      // Enlaces temporales para ver las fotos (el bucket es privado)
+      var rutas = filas.filter(function (f) { return f.ruta; }).map(function (f) { return f.ruta; });
+      if (rutas.length) {
+        var firmadas = await clienteSupabase.storage.from(BUCKET).createSignedUrls(rutas, SEGUNDOS_URL);
+        if (!firmadas.error) {
+          var porRuta = {};
+          firmadas.data.forEach(function (x) { if (x.signedUrl) { porRuta[x.path] = x.signedUrl; } });
+          for (var idx in salida) {
+            if (salida[idx]._ruta) { salida[idx].foto = porRuta[salida[idx]._ruta] || null; }
+          }
         }
       }
+      for (var k in salida) { delete salida[k]._ruta; }
       return salida;
     },
- 
+
     guardarFoto: async function (c, idx, blob, estado, listo) {
-      var tieneFoto = true;
-      try { await operar("readwrite", function (s) { return s.put(blob, claveFoto(c, idx)); }); } catch (e) { tieneFoto = false; }
-      var est = leer(c);
-      est[idx] = { estado: estado, listo: !!listo, tieneFoto: tieneFoto };
-      escribir(c, est);
+      var uid = await usuarioId();
+      var r = ruta(uid, c, idx);
+
+      var subida = await clienteSupabase.storage.from(BUCKET).upload(r, blob, {
+        upsert: true,                    // si ya había foto, la sustituye
+        contentType: "image/jpeg",
+        cacheControl: "0"
+      });
+      fallo(subida.error, "No se ha podido subir la foto");
+
+      await guardarFila(uid, c, idx, { estado: estado || null, listo: !!listo, ruta: r });
     },
- 
+
     guardarListo: async function (c, idx, listo) {
-      var est = leer(c);
-      est[idx] = Object.assign({}, est[idx], { listo: !!listo });
-      escribir(c, est);
+      var uid = await usuarioId();
+      await guardarFila(uid, c, idx, { listo: !!listo });
     },
- 
+
     quitarFoto: async function (c, idx) {
-      try { await operar("readwrite", function (s) { return s.delete(claveFoto(c, idx)); }); } catch (e) { /* ya no estaba */ }
-      var est = leer(c);
-      est[idx] = Object.assign({}, est[idx], { estado: null, tieneFoto: false });
-      escribir(c, est);
+      var uid = await usuarioId();
+      var r = ruta(uid, c, idx);
+
+      var borrado = await clienteSupabase.storage.from(BUCKET).remove([r]);
+      fallo(borrado.error, "No se ha podido borrar la foto");
+
+      await guardarFila(uid, c, idx, { estado: null, ruta: null });
     }
   };
 })();
- 
