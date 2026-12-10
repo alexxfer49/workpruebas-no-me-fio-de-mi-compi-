@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="img/logo-icon.png">
-    <title>Cuestionario · WorkPath</title>
+    <title>Qüestionari · WorkPath</title>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/cuestionario.css">
@@ -19,110 +19,110 @@
 
 <body>
 
-    <!-- CABECERA CON MENÚ -->
+    <!-- CAPÇALERA AMB MENÚ -->
     <header class="top">
         <a class="brand" href="index.html">
             <img src="img/logo-icon.png" alt="Logo WorkPath">
             <b>Work<span>Path</span></b>
         </a>
-        <nav class="menu" aria-label="Apartados">
-            <a href="index.html">Inicio</a>
-            <a href="login.html" class="user" id="enlaceAcceso">👤 Mi Perfil</a>
+        <nav class="menu" aria-label="Apartats">
+            <a href="index.html">Inici</a>
+            <a href="login.html" class="user" id="enlaceAcceso">👤 El meu perfil</a>
         </nav>
     </header>
 
-    <!-- BANDA DE TÍTULO -->
+    <!-- BANDA DE TÍTOL -->
     <section class="banda">
-        <h1>🧭 Cuestionario de Orientación</h1>
-        <p>Cuéntanos qué has estudiado, cuál es tu situación y cómo quieres trabajar en España.</p>
+        <h1>🧭 Qüestionari d'Orientació</h1>
+        <p>Explica'ns què has estudiat, quina és la teva situació i com vols treballar a Espanya.</p>
     </section>
 
-    <!-- CONTENIDO DEL CUESTIONARIO -->
+    <!-- CONTINGUT DEL QÜESTIONARI -->
     <main class="pagina">
         <form id="formularioCuestionario" action="resultado.html" method="get">
 
-            <!-- BLOQUE 1: ESTUDIOS -->
+            <!-- BLOC 1: ESTUDIS -->
             <fieldset>
-                <legend>1 · Estudios</legend>
+                <legend>1 · Estudis</legend>
 
-                <p class="pregunta">¿Cuál es tu nivel de estudios? *</p>
+                <p class="pregunta">Quin és el teu nivell d'estudis? *</p>
                 <label class="opcion"><input type="radio" name="estudios" value="eso" required> ESO</label>
-                <label class="opcion"><input type="radio" name="estudios" value="bachillerato"> Bachillerato</label>
-                <label class="opcion"><input type="radio" name="estudios" value="gm"> Grado Medio (FP)</label>
-                <label class="opcion"><input type="radio" name="estudios" value="gs"> Grado Superior (FP)</label>
-                <label class="opcion"><input type="radio" name="estudios" value="universidad"> Universidad</label>
+                <label class="opcion"><input type="radio" name="estudios" value="bachillerato"> Batxillerat</label>
+                <label class="opcion"><input type="radio" name="estudios" value="gm"> Grau Mitjà (FP)</label>
+                <label class="opcion"><input type="radio" name="estudios" value="gs"> Grau Superior (FP)</label>
+                <label class="opcion"><input type="radio" name="estudios" value="universidad"> Universitat</label>
 
-                <label for="titulo">Título que estudias o has terminado</label>
-                <input type="text" id="titulo" name="titulo" placeholder="Ej: Sistemas Microinformáticos y Redes">
+                <label for="titulo">Títol que estudies o has acabat</label>
+                <input type="text" id="titulo" name="titulo" placeholder="Ex.: Sistemes Microinformàtics i Xarxes">
             </fieldset>
 
-            <!-- BLOQUE 2: FORMACIÓN -->
+            <!-- BLOC 2: FORMACIÓ -->
             <fieldset>
-                <legend>2 · Formación</legend>
+                <legend>2 · Formació</legend>
 
-                <p class="pregunta">¿Qué formación extra tienes? (puedes marcar varias)</p>
-                <label class="opcion"><input type="checkbox" name="formacion" value="idiomas"> Cursos de idiomas</label>
-                <label class="opcion"><input type="checkbox" name="formacion" value="informatica"> Cursos de informática</label>
-                <label class="opcion"><input type="checkbox" name="formacion" value="certificados"> Certificados oficiales</label>
-                <label class="opcion"><input type="checkbox" name="formacion" value="practicas"> Prácticas en empresa</label>
-                <label class="opcion"><input type="checkbox" name="formacion" value="ninguna"> Ninguna</label>
+                <p class="pregunta">Quina formació extra tens? (pots marcar-ne diverses)</p>
+                <label class="opcion"><input type="checkbox" name="formacion" value="idiomas"> Cursos d'idiomes</label>
+                <label class="opcion"><input type="checkbox" name="formacion" value="informatica"> Cursos d'informàtica</label>
+                <label class="opcion"><input type="checkbox" name="formacion" value="certificados"> Certificats oficials</label>
+                <label class="opcion"><input type="checkbox" name="formacion" value="practicas"> Pràctiques en empresa</label>
+                <label class="opcion"><input type="checkbox" name="formacion" value="ninguna"> Cap</label>
             </fieldset>
 
-            <!-- BLOQUE 3: TU SITUACIÓN -->
+            <!-- BLOC 3: LA TEVA SITUACIÓ -->
             <fieldset>
-                <legend>3 · Tu situación</legend>
+                <legend>3 · La teva situació</legend>
 
-                <p class="pregunta">Tu destino es España. ¿Dónde estás ahora? *</p>
-                <label class="opcion"><input type="radio" name="ubicacion" value="honduras" required> Estoy en Honduras</label>
-                <label class="opcion"><input type="radio" name="ubicacion" value="espana-menos"> Ya estoy en España (menos de 2 años)</label>
-                <label class="opcion"><input type="radio" name="ubicacion" value="espana-mas"> Ya estoy en España (2 años o más)</label>
+                <p class="pregunta">El teu destí és Espanya. On ets ara? *</p>
+                <label class="opcion"><input type="radio" name="ubicacion" value="honduras" required> Sóc a Hondures</label>
+                <label class="opcion"><input type="radio" name="ubicacion" value="espana-menos"> Ja sóc a Espanya (menys de 2 anys)</label>
+                <label class="opcion"><input type="radio" name="ubicacion" value="espana-mas"> Ja sóc a Espanya (2 anys o més)</label>
 
-                <p class="pregunta">¿Tienes una oferta o contrato de trabajo en España? *</p>
+                <p class="pregunta">Tens una oferta o contracte de treball a Espanya? *</p>
                 <label class="opcion"><input type="radio" name="oferta" value="si" required> Sí</label>
-                <label class="opcion"><input type="radio" name="oferta" value="no"> No, todavía no</label>
+                <label class="opcion"><input type="radio" name="oferta" value="no"> No, encara no</label>
 
-                <p class="pregunta">¿Por cuánto tiempo? *</p>
-                <label class="opcion"><input type="radio" name="tiempo" value="meses" required> Unos meses</label>
-                <label class="opcion"><input type="radio" name="tiempo" value="1-2"> De 1 a 2 años</label>
-                <label class="opcion"><input type="radio" name="tiempo" value="siempre"> Para siempre</label>
+                <p class="pregunta">Durant quant de temps? *</p>
+                <label class="opcion"><input type="radio" name="tiempo" value="meses" required> Uns mesos</label>
+                <label class="opcion"><input type="radio" name="tiempo" value="1-2"> D'1 a 2 anys</label>
+                <label class="opcion"><input type="radio" name="tiempo" value="siempre"> Per sempre</label>
             </fieldset>
 
-            <!-- BLOQUE 4: MODALIDAD DE TRABAJO -->
+            <!-- BLOC 4: MODALITAT DE TREBALL -->
             <fieldset>
-                <legend>4 · Cómo quieres trabajar</legend>
+                <legend>4 · Com vols treballar</legend>
 
-                <p class="pregunta">Modalidad *</p>
+                <p class="pregunta">Modalitat *</p>
                 <label class="opcion"><input type="radio" name="modalidad" value="presencial" required> Presencial</label>
-                <label class="opcion"><input type="radio" name="modalidad" value="remoto"> Teletrabajo</label>
-                <label class="opcion"><input type="radio" name="modalidad" value="hibrido"> Híbrido</label>
+                <label class="opcion"><input type="radio" name="modalidad" value="remoto"> Teletreball</label>
+                <label class="opcion"><input type="radio" name="modalidad" value="hibrido"> Híbrid</label>
 
                 <p class="pregunta">Jornada *</p>
                 <label class="opcion"><input type="radio" name="jornada" value="completa" required> Completa</label>
-                <label class="opcion"><input type="radio" name="jornada" value="parcial"> Media jornada</label>
+                <label class="opcion"><input type="radio" name="jornada" value="parcial"> Mitja jornada</label>
 
-                <p class="pregunta">Áreas que te interesan (puedes marcar varias)</p>
-                <label class="opcion"><input type="checkbox" name="area" value="soporte"> Soporte técnico</label>
-                <label class="opcion"><input type="checkbox" name="area" value="redes"> Redes y sistemas</label>
-                <label class="opcion"><input type="checkbox" name="area" value="seguridad"> Ciberseguridad</label>
-                <label class="opcion"><input type="checkbox" name="area" value="web"> Desarrollo web</label>
-                <label class="opcion"><input type="checkbox" name="area" value="autonomo"> Autónomo</label>
+                <p class="pregunta">Àrees que t'interessen (pots marcar-ne diverses)</p>
+                <label class="opcion"><input type="checkbox" name="area" value="soporte"> Suport tècnic</label>
+                <label class="opcion"><input type="checkbox" name="area" value="redes"> Xarxes i sistemes</label>
+                <label class="opcion"><input type="checkbox" name="area" value="seguridad"> Ciberseguretat</label>
+                <label class="opcion"><input type="checkbox" name="area" value="web"> Desenvolupament web</label>
+                <label class="opcion"><input type="checkbox" name="area" value="autonomo"> Autònom</label>
 
-                <label for="comentarios">¿Quieres añadir algo más?</label>
-                <textarea id="comentarios" name="comentarios" rows="4" placeholder="Escribe aquí tus dudas o preferencias..."></textarea>
+                <label for="comentarios">Vols afegir res més?</label>
+                <textarea id="comentarios" name="comentarios" rows="4" placeholder="Escriu aquí els teus dubtes o preferències..."></textarea>
             </fieldset>
 
-            <!-- BOTONES DE ENVÍO -->
+            <!-- BOTONS D'ENVIAMENT -->
             <div class="botones">
-                <button type="submit">Ver resultado</button>
-                <button type="reset" class="secundario">Borrar todo</button>
+                <button type="submit">Veure resultat</button>
+                <button type="reset" class="secundario">Esborrar-ho tot</button>
             </div>
 
         </form>
     </main>
 
     <footer>
-        WorkPath · Solo orienta. No tramita visados ni sustituye a una embajada, un abogado o un asesor.
-        Comprueba siempre la fuente oficial.
+        WorkPath · Només orienta. No tramita visats ni substitueix una ambaixada, un advocat o un assessor.
+        Comprova sempre la font oficial.
     </footer>
 
 </body>
