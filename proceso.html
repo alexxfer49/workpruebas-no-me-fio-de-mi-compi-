@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="img/logo-icon.png">
-    <title>Tu proceso · WorkPath</title>
+    <title>El teu procés · WorkPath</title>
 
-    <!-- Oculta la página hasta comprobar que hay sesión (ver js/proteger.js) -->
+    <!-- Oculta la pàgina fins a comprovar que hi ha sessió (vegeu js/proteger.js) -->
     <style>html { visibility: hidden; }</style>
 
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/proceso.css">
 
-    <!-- Orden de carga: servicios externos → datos puros → servicios → pantalla -->
+    <!-- Ordre de càrrega: serveis externs → dades pures → serveis → pantalla -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase-config.js"></script>
     <script src="js/proteger.js"></script>
@@ -23,7 +23,7 @@
     <script src="js/proceso-datos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
     <script src="js/imagen-ocr.js"></script>
-    <script src="js/almacen-documentos.js?v=supabase1"></script>
+    <script src="js/almacen-documentos.js"></script>
     <script src="js/proceso.js" defer></script>
 </head>
 
@@ -34,67 +34,67 @@
             <img src="img/logo-icon.png" alt="Logo WorkPath">
             <b>Work<span>Path</span></b>
         </a>
-        <nav class="menu" aria-label="Apartados">
-            <a href="index.html">Inicio</a>
-            <a href="cuestionario.html">Cuestionario</a>
-            <a href="login.html" class="user" id="enlaceAcceso">👤 Mi Perfil</a>
+        <nav class="menu" aria-label="Apartats">
+            <a href="index.html">Inici</a>
+            <a href="cuestionario.html">Qüestionari</a>
+            <a href="login.html" class="user" id="enlaceAcceso">👤 El meu perfil</a>
         </nav>
     </header>
 
     <section class="banda">
-        <h1 id="tituloProceso">Tu proceso</h1>
-        <p id="subtituloProceso">Prepara tus documentos paso a paso.</p>
+        <h1 id="tituloProceso">El teu procés</h1>
+        <p id="subtituloProceso">Prepara els teus documents pas a pas.</p>
     </section>
 
     <main class="pagina">
-        <ol class="trayecto" aria-label="Tu trayecto">
-            <li class="hecho"><a href="cuestionario.html"><span class="num">✓</span><div><b>Tu perfil</b><small>Cuestionario</small></div></a></li>
-            <li class="hecho"><a href="resultado.html" id="pasoVias"><span class="num">✓</span><div><b>Vías en España</b><small>Visado elegido</small></div></a></li>
-            <li class="actual" aria-current="step"><span class="num">3</span><div><b>Paso a paso</b><small>Documentos y trámite</small></div></li>
+        <ol class="trayecto" aria-label="El teu trajecte">
+            <li class="hecho"><a href="cuestionario.html"><span class="num">✓</span><div><b>El teu perfil</b><small>Qüestionari</small></div></a></li>
+            <li class="hecho"><a href="resultado.html" id="pasoVias"><span class="num">✓</span><div><b>Vies a Espanya</b><small>Visat escollit</small></div></a></li>
+            <li class="actual" aria-current="step"><span class="num">3</span><div><b>Pas a pas</b><small>Documents i tràmit</small></div></li>
         </ol>
 
         <p id="errorProceso" class="error" role="alert" hidden></p>
 
         <section id="contenidoProceso" hidden>
 
-            <!-- Resumen de avance -->
+            <!-- Resum d'avanç -->
             <div class="progreso-caja">
                 <div class="progreso-texto">
-                    <b id="textoProgreso">0 de 0 documentos listos</b>
+                    <b id="textoProgreso">0 de 0 documents a punt</b>
                     <div id="chipsResumen" class="chips-resumen" aria-live="polite"></div>
                 </div>
-                <progress id="barraProgreso" max="100" value="0" aria-label="Documentos listos"></progress>
+                <progress id="barraProgreso" max="100" value="0" aria-label="Documents a punt"></progress>
             </div>
 
-            <!-- Privacidad (el texto de "dónde se guardan" lo pone proceso.js según el almacén) -->
+            <!-- Privacitat (el text d'"on es guarden" el posa proceso.js segons el magatzem) -->
             <details class="privacidad">
-                <summary>🔒 Tus documentos son datos sensibles: cómo los tratamos</summary>
+                <summary>🔒 Els teus documents són dades sensibles: com els tractem</summary>
                 <ul>
-                    <li><b>Lectura en tu navegador.</b> El texto de las fotos se lee en tu propio dispositivo; la imagen no se envía a ningún servicio de lectura.</li>
-                    <li id="privacidadAlmacen"><b>Dónde se guardan.</b> …</li>
-                    <li><b>Sube solo lo necesario.</b> Pasaporte, antecedentes penales y certificado médico contienen datos personales y de salud: no subas nada que no te pidan para este trámite.</li>
-                    <li><b>Puedes borrarlo.</b> Cada documento tiene el botón «Quitar foto».</li>
-                    <li><b>La lectura es orientativa.</b> Revisa siempre tú el resultado: WorkPath no valida documentos ni sustituye a la embajada o consulado.</li>
+                    <li><b>Lectura al teu navegador.</b> El text de les fotos es llegeix al teu propi dispositiu; la imatge no s'envia a cap servei de lectura.</li>
+                    <li id="privacidadAlmacen"><b>On es guarden.</b> …</li>
+                    <li><b>Puja només allò necessari.</b> Passaport, antecedents penals i certificat mèdic contenen dades personals i de salut: no pugis res que no et demanin per a aquest tràmit.</li>
+                    <li><b>Ho pots esborrar.</b> Cada document té el botó «Treure foto».</li>
+                    <li><b>La lectura és orientativa.</b> Revisa sempre tu el resultat: WorkPath no valida documents ni substitueix l'ambaixada o el consolat.</li>
                 </ul>
             </details>
 
-            <h2>📄 Tus documentos</h2>
-            <p class="ayuda">Sube una foto clara de cada documento: buena luz, sin reflejos y con el texto recto. Admitimos imágenes JPG, PNG o WebP (los PDF no se pueden leer aquí). También puedes arrastrar el archivo sobre cada tarjeta.</p>
+            <h2>📄 Els teus documents</h2>
+            <p class="ayuda">Puja una foto clara de cada document: bona llum, sense reflexos i amb el text recte. Admetem imatges JPG, PNG o WebP (els PDF no es poden llegir aquí). També pots arrossegar el fitxer sobre cada targeta.</p>
             <ul id="listaDocs" class="docs"></ul>
 
-            <h2>🧭 Paso a paso</h2>
+            <h2>🧭 Pas a pas</h2>
             <ol id="listaPasos" class="pasos"></ol>
 
             <div class="botones">
-                <a id="volverVias" href="resultado.html" class="boton-enlace">Volver a las vías</a>
-                <a href="panel.html" class="boton-enlace claro">Ir a mi perfil</a>
+                <a id="volverVias" href="resultado.html" class="boton-enlace">Tornar a les vies</a>
+                <a href="panel.html" class="boton-enlace claro">Anar al meu perfil</a>
             </div>
         </section>
     </main>
 
     <footer>
-        WorkPath · Solo orienta. No tramita visados ni sustituye a una embajada, un abogado o un asesor.
-        Comprueba siempre la fuente oficial.
+        WorkPath · Només orienta. No tramita visats ni substitueix una ambaixada, un advocat o un assessor.
+        Comprova sempre la font oficial.
     </footer>
 
 </body>
