@@ -1,4 +1,74 @@
 <!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="img/logo-icon.png">
+    <title>Visats de treball · WorkPath</title>
+
+    <!-- Oculta la pàgina fins a comprovar que hi ha sessió (vegeu js/proteger.js) -->
+    <style>html { visibility: hidden; }</style>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/visados.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/proteger.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/visados-datos.js"></script>
+    <script src="js/visados.js"></script>
+</head>
+
+<body>
+
+    <header class="top">
+        <a class="brand" href="index.html">
+            <img src="img/logo-icon.png" alt="Logo WorkPath">
+            <b>Work<span>Path</span></b>
+        </a>
+        <nav class="menu" aria-label="Apartats">
+            <a href="index.html">Inici</a>
+            <a href="cuestionario.html">Qüestionari</a>
+            <a href="login.html" class="user" id="enlaceAcceso">👤 El meu perfil</a>
+        </nav>
+    </header>
+
+    <section class="banda">
+        <h1 id="tituloPais">Visats de treball</h1>
+        <p id="subtituloPais">Totes les vies per treballar a Espanya sent d'Hondures.</p>
+    </section>
+
+    <main class="pagina">
+        <p id="aviso-orientativo" class="nota">
+            Informació orientativa. Les condicions canvien sovint: confirma sempre les dades a la font oficial.
+        </p>
+
+        <p id="avisoPerfil" class="nota ok" hidden></p>
+
+        <ul id="notasPais" class="notas-lista"></ul>
+
+        <div id="listaVisados"></div>
+
+        <p id="fuente" class="fuente"></p>
+
+        <div class="botones">
+            <a href="#" id="volverResultado" class="boton-enlace">Tornar al meu resultat</a>
+            <a href="cuestionario.html" class="boton-enlace claro">Repetir el qüestionari</a>
+        </div>
+    </main>
+
+    <footer>
+        WorkPath · Només orienta. No tramita visats ni substitueix una ambaixada, un advocat o un assessor.
+        Comprova sempre la font oficial.
+    </footer>
+
+</body>
+
+</html>
+<!DOCTYPE html>
 <html lang="es">
 
 <head>
