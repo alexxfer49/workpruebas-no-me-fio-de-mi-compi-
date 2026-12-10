@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="img/logo-icon.png">
-    <title>Mi perfil · WorkPath</title>
+    <title>El meu perfil · WorkPath</title>
 
-    <!-- Oculta la página hasta comprobar que hay sesión (ver js/proteger.js) -->
+    <!-- Oculta la pàgina fins a comprovar que hi ha sessió (vegeu js/proteger.js) -->
     <style>html { visibility: hidden; }</style>
 
     <link rel="stylesheet" href="css/base.css">
@@ -28,51 +28,51 @@
             <img src="img/logo-icon.png" alt="Logo WorkPath">
             <b>Work<span>Path</span></b>
         </a>
-        <nav class="menu" aria-label="Apartados">
-            <a href="index.html">Inicio</a>
-            <a href="cuestionario.html">Cuestionario</a>
-            <a href="panel.html" class="user" id="enlaceAcceso" aria-current="page">👤 Mi Perfil</a>
+        <nav class="menu" aria-label="Apartats">
+            <a href="index.html">Inici</a>
+            <a href="cuestionario.html">Qüestionari</a>
+            <a href="panel.html" class="user" id="enlaceAcceso" aria-current="page">👤 El meu perfil</a>
         </nav>
     </header>
 
     <section class="banda">
-        <h1 id="saludo">Mi perfil</h1>
-        <p>Aquí tienes tus datos y los cuestionarios que has respondido.</p>
+        <h1 id="saludo">El meu perfil</h1>
+        <p>Aquí tens les teves dades i els qüestionaris que has respost.</p>
     </section>
 
     <main class="pagina">
 
-        <!-- Tarjeta principal del perfil -->
+        <!-- Targeta principal del perfil -->
         <section class="perfil" aria-labelledby="nombreCompleto">
             <div class="avatar" id="avatar" aria-hidden="true">?</div>
             <div>
-                <h2 id="nombreCompleto" class="cargando">Cargando tu perfil…</h2>
+                <h2 id="nombreCompleto" class="cargando">Carregant el teu perfil…</h2>
                 <p id="correoPerfil"></p>
             </div>
 
             <div class="botones acciones">
-                <a href="cuestionario.html" class="boton-enlace adelante">Hacer el cuestionario</a>
-                <button type="button" id="botonSalir" class="secundario">Cerrar sesión</button>
+                <a href="cuestionario.html" class="boton-enlace adelante">Fer el qüestionari</a>
+                <button type="button" id="botonSalir" class="secundario">Tancar la sessió</button>
             </div>
         </section>
 
-        <!-- Datos personales -->
+        <!-- Dades personals -->
         <section class="seccion">
-            <h2>Mis datos</h2>
+            <h2>Les meves dades</h2>
             <div id="datos" class="datos"></div>
         </section>
 
-        <!-- Cuestionarios guardados -->
+        <!-- Qüestionaris guardats -->
         <section class="seccion">
-            <h2>Mis cuestionarios</h2>
+            <h2>Els meus qüestionaris</h2>
             <div id="listaCuestionarios"></div>
         </section>
 
     </main>
 
     <footer>
-        WorkPath · Solo orienta. No tramita visados ni sustituye a una embajada, un abogado o un asesor.
-        Comprueba siempre la fuente oficial.
+        WorkPath · Només orienta. No tramita visats ni substitueix una ambaixada, un advocat o un assessor.
+        Comprova sempre la font oficial.
     </footer>
 
 </body>
