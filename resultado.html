@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
  
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="img/logo-icon.png">
-    <title>Resultado · España · WorkPath</title>
+    <title>Resultat · Espanya · WorkPath</title>
  
-    <!-- Oculta la página hasta comprobar que hay sesión (ver js/proteger.js) -->
+    <!-- Oculta la pàgina fins a comprovar que hi ha sessió (vegeu js/proteger.js) -->
     <style>html { visibility: hidden; }</style>
  
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/resultado.css">
+    <link rel="stylesheet" href="css/visados-ficha.css">
  
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase-config.js"></script>
@@ -30,55 +31,55 @@
             <img src="img/logo-icon.png" alt="Logo WorkPath">
             <b>Work<span>Path</span></b>
         </a>
-        <nav class="menu" aria-label="Apartados">
-            <a href="index.html">Inicio</a>
-            <a href="cuestionario.html">Cuestionario</a>
-            <a href="login.html" class="user" id="enlaceAcceso">👤 Mi Perfil</a>
+        <nav class="menu" aria-label="Apartats">
+            <a href="index.html">Inici</a>
+            <a href="cuestionario.html">Qüestionari</a>
+            <a href="login.html" class="user" id="enlaceAcceso">👤 El meu perfil</a>
         </nav>
     </header>
  
     <section class="banda">
-        <h1 id="tituloPais">Visados y vías para España</h1>
-        <p id="subtituloPais">Opciones orientativas de residencia y trabajo desde Honduras hacia España según tus respuestas.</p>
+        <h1 id="tituloPais">Visats i vies per a Espanya</h1>
+        <p id="subtituloPais">Opcions orientatives de residència i treball des d'Hondures cap a Espanya segons les teves respostes.</p>
     </section>
  
     <main class="pagina">
-        <!-- MAPA DEL TRAYECTO -->
-        <ol class="trayecto" aria-label="Tu trayecto de Honduras a España">
-            <li class="hecho"><a href="cuestionario.html"><span class="num">✓</span><div><b>Tu perfil</b><small>Cuestionario</small></div></a></li>
-            <li class="actual" aria-current="step"><span class="num">2</span><div><b>Vías en España</b><small>Comparativa y recomendación</small></div></li>
-            <li><span class="num">3</span><div><b>Paso a paso</b><small>Documentos y trámite orientativo</small></div></li>
+        <!-- MAPA DEL TRAJECTE -->
+        <ol class="trayecto" aria-label="El teu trajecte d'Hondures a Espanya">
+            <li class="hecho"><a href="cuestionario.html"><span class="num">✓</span><div><b>El teu perfil</b><small>Qüestionari</small></div></a></li>
+            <li class="actual" aria-current="step"><span class="num">2</span><div><b>Vies a Espanya</b><small>Comparativa i recomanació</small></div></li>
+            <li><span class="num">3</span><div><b>Pas a pas</b><small>Documents i tràmit orientatiu</small></div></li>
         </ol>
  
-        <!-- RESUMEN DE RESPUESTAS (mini-cajitas) -->
+        <!-- RESUM DE RESPOSTES (mini-caixetes) -->
         <fieldset class="bloque-resumen">
-            <legend>Tus respuestas</legend>
+            <legend>Les teves respostes</legend>
             <dl id="resumen"></dl>
         </fieldset>
  
-        <!-- AVISO PARA QUIEN TENGA PASAPORTE / NACIONALIDAD DE LA UE -->
+        <!-- AVÍS PER A QUI TINGUI PASSAPORT / NACIONALITAT DE LA UE -->
         <div id="avisoUE" class="aviso" hidden></div>
  
-        <!-- VÍAS POSIBLES EN ESPAÑA -->
+        <!-- VIES POSSIBLES A ESPANYA -->
         <section id="vias">
-            <h2 id="tituloVias">Vías posibles en España</h2>
+            <h2 id="tituloVias">Vies possibles a Espanya</h2>
  
-            <!-- Aquí se inyectan dinámicamente las tarjetas superiores desde JavaScript -->
+            <!-- Aquí s'injecten dinàmicament les targetes superiors des de JavaScript -->
  
             <div class="selectores un-selector">
                 <div>
-                    <label for="selVisado">O filtrar por tipo de vía / visado en España:</label>
+                    <label for="selVisado">O filtra per tipus de via / visat a Espanya:</label>
                     <select id="selVisado"></select>
                 </div>
             </div>
  
             <div class="columnas">
-                <nav class="indice" aria-label="En esta ficha">
-                    <p>En esta ficha</p>
-                    <a href="#documentos">📄 Documentos necesarios</a>
-                    <a href="#procedimiento">🧭 Procedimiento</a>
-                    <a href="#validez">⏳ Validez y condiciones</a>
-                    <a href="#masinfo">🔗 Más información</a>
+                <nav class="indice" aria-label="En aquesta fitxa">
+                    <p>En aquesta fitxa</p>
+                    <a href="#documentos">📄 Documents necessaris</a>
+                    <a href="#procedimiento">🧭 Procediment</a>
+                    <a href="#validez">⏳ Validesa i condicions</a>
+                    <a href="#masinfo">🔗 Més informació</a>
                 </nav>
  
                 <article class="ficha" id="ficha"></article>
@@ -88,13 +89,13 @@
         <p id="mensaje" class="error" hidden></p>
  
         <div class="botones">
-            <a href="cuestionario.html" class="boton-enlace claro">Repetir el cuestionario</a>
+            <a href="cuestionario.html" class="boton-enlace claro">Repetir el qüestionari</a>
         </div>
     </main>
  
     <footer>
-        WorkPath · Solo orienta. No tramita visados ni sustituye a una embajada, un abogado o un asesor.
-        Comprueba siempre la fuente oficial.
+        WorkPath · Només orienta. No tramita visats ni substitueix una ambaixada, un advocat o un assessor.
+        Comprova sempre la font oficial.
     </footer>
  
 </body>
