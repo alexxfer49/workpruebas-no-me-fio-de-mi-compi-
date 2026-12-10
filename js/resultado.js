@@ -31,6 +31,65 @@ function unir(grupo, valores) {
   return arr.filter(Boolean).map(function (v) { return traducir(grupo, v); }).join(", ");
 }
 
+async function generarGuiaIA(r, ordenadas) {
+  var salida = document.getElementById("guiaIATexto");
+
+  if (!salida) return;
+
+  salida.textContent = "Estamos preparando tu guía personalizada...";
+
+  var perfil = {
+    estudios: r.estudios,
+    titulo: r.titulo,
+    formacion: r.formacion,
+    ubicacion: r.ubicacion,
+    oferta: r.oferta,
+    tiempo: r.tiempo,
+    modalidad: r.modalidad,
+    jornada: r.jornada,
+    areas: r.areas
+  };
+
+  var recomendaciones = ordenadas.slice(0, 3).map(function (x) {
+    return {
+      nombre: x.visado.nombre,
+      resumen: x.visado.resumen,
+      tipo: x.visado.tipo,
+      puntos: x.puntos,
+      motivos: x.motivos,
+      avisos: x.avisos,
+      requisitos: x.visado.requisitos
+    };
+  });
+
+  try {
+    var respuesta = await fetch("/api/generar-guia", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        perfil: perfil,
+        recomendaciones: recomendaciones
+      })
+    });
+
+    var datos = await respuesta.json();
+
+    if (!respuesta.ok) {
+      throw new Error(datos.error || "Error al generar la guía");
+    }
+
+    salida.textContent = datos.guia;
+
+  } catch (error) {
+    console.error("Error al conectar con Gemini:", error);
+    salida.textContent =
+      "No hemos podido generar la guía con IA. Puedes consultar las recomendaciones de abajo.";
+  }
+}
+
+
 function perfilCompleto(r) {
   return !!(r && r.estudios && r.tiempo && r.ubicacion && r.oferta);
 }
