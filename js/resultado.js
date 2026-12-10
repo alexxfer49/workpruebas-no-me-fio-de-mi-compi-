@@ -313,6 +313,10 @@ document.addEventListener("DOMContentLoaded", async function () {
   }
 
   mostrarFicha();
-  dibujarTarjetasVisuales(r, selVisado, mostrarFicha, ficha, ordenadas);
-  selVisado.addEventListener("change", function () { mostrarFicha(selVisado.value); });
+dibujarTarjetasVisuales(r, selVisado, mostrarFicha, ficha, ordenadas);
+
+generarGuiaIA(r, ordenadas);
+
+selVisado.addEventListener("change", function () {
+  mostrarFicha(selVisado.value);
 });
